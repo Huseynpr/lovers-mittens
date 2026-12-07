@@ -1,17 +1,17 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { Icon } from "./Icon";
 import { Divider } from "./Divider";
 
-// Replace videoUrl with a real .mp4 or embeddable Reel/TikTok URL once you have content.
 const CLIPS = [
-  { gradient: "from-evergreen via-espresso to-espresso", handle: "@loversmittens", caption: "Placeholder — add your Reel", videoUrl: "" },
-  { gradient: "from-berry via-espresso to-espresso", handle: "@sarah.and.mike", caption: "Placeholder — add your TikTok", videoUrl: "" },
-  { gradient: "from-gold via-espresso to-espresso", handle: "@loversmittens", caption: "Placeholder — add your Reel", videoUrl: "" },
-  { gradient: "from-[#5A3E2B] via-espresso to-espresso", handle: "@jen.and.leo", caption: "Placeholder — add your TikTok", videoUrl: "" },
-  { gradient: "from-berry via-espresso to-midnight-deep", handle: "@amara.and.kofi", caption: "Placeholder — add your Reel", videoUrl: "" },
+  { poster: "/videos/reel-1-poster.webp", handle: "@loversmittens", caption: "Real couples, real warmth", videoUrl: "/videos/reel-1.mp4" },
+  { poster: "/videos/reel-2-poster.webp", handle: "@loversmittens", caption: "Real couples, real warmth", videoUrl: "/videos/reel-2.mp4" },
+  { poster: "/videos/reel-3-poster.webp", handle: "@loversmittens", caption: "Real couples, real warmth", videoUrl: "/videos/reel-3.mp4" },
+  { poster: "/videos/reel-4-poster.webp", handle: "@loversmittens", caption: "Real couples, real warmth", videoUrl: "/videos/reel-4.mp4" },
+  { poster: "/videos/reel-5-poster.webp", handle: "@loversmittens", caption: "Real couples, real warmth", videoUrl: "/videos/reel-5.mp4" },
 ];
 
 export function SocialFeed() {
@@ -42,8 +42,17 @@ export function SocialFeed() {
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
               whileHover={{ y: -6 }}
-              className={`snap-start group flex-none w-[210px] md:w-[230px] aspect-[9/16] rounded-[26px] overflow-hidden relative bg-linear-to-br ${clip.gradient} cursor-pointer ring-1 ring-black/10 shadow-xl`}
+              className="snap-start group flex-none w-[210px] md:w-[230px] aspect-[9/16] rounded-[26px] overflow-hidden relative bg-espresso cursor-pointer ring-1 ring-black/10 shadow-xl"
             >
+              <Image
+                src={clip.poster}
+                alt=""
+                fill
+                sizes="230px"
+                className="object-cover transition duration-300 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-linear-to-b from-black/45 via-black/5 to-black/80" />
+
               {/* story-style progress segments */}
               <div className="absolute top-3 left-3 right-3 flex gap-1 z-10">
                 {[0, 1, 2].map((n) => (
@@ -97,12 +106,15 @@ export function SocialFeed() {
               >
                 &times;
               </button>
-              {CLIPS[open].videoUrl ? (
-                // eslint-disable-next-line jsx-a11y/media-has-caption
-                <video src={CLIPS[open].videoUrl} controls autoPlay playsInline className="w-full h-full object-cover" />
-              ) : (
-                <span>Add a real video URL for this clip in SocialFeed.tsx</span>
-              )}
+              {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+              <video
+                src={CLIPS[open].videoUrl}
+                poster={CLIPS[open].poster}
+                controls
+                autoPlay
+                playsInline
+                className="w-full h-full object-cover"
+              />
             </div>
           </motion.div>
         ) : null}
