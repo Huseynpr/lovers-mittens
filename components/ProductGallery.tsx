@@ -22,7 +22,7 @@ export function ProductGallery({
 }) {
   const activeColor = colors.find((c) => c.name === activeColorName) ?? colors[0];
   const images = useMemo(
-    () => [activeColor.lifestyleImage, activeColor.flatlayImage, mixImage],
+    () => [activeColor.flatlayImage, activeColor.lifestyleImage, mixImage],
     [activeColor, mixImage]
   );
 

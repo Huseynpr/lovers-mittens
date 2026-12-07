@@ -13,13 +13,15 @@ import type { BundleProduct, ColorOption } from "@/lib/shopify/types";
 export function ProductExperience({ product }: { product: BundleProduct }) {
   const { addLines } = useCart();
   const [bundleIndex, setBundleIndex] = useState(0);
+  // Red is the default color shown on first load.
+  const defaultColorName = product.colors.find((c) => c.name === "Red")?.name ?? product.colors[0]?.name ?? null;
   const [colors, setColors] = useState<(string | null)[]>([
-    product.colors[0]?.name ?? null,
+    defaultColorName,
     product.colors[1]?.name ?? null,
     product.colors[2]?.name ?? null,
   ]);
   // The gallery follows whichever color swatch was changed most recently.
-  const [activeColorName, setActiveColorName] = useState(product.colors[0]?.name ?? "");
+  const [activeColorName, setActiveColorName] = useState(defaultColorName ?? "");
   const [stickyVisible, setStickyVisible] = useState(false);
 
   const bundle = product.bundles[bundleIndex];
