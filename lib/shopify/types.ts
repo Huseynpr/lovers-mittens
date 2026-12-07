@@ -27,10 +27,12 @@ export type BundleOption = {
 
 export type BundleProduct = {
   title: string;
-  // Fallback hero photo — used wherever only one photo fits (brand story, sticky bar).
+  // Fallback hero photo — used wherever only one photo fits (sticky bar, cart thumbnail fallback).
   image: string;
   // Shared "all colors together" photo, shown as the last gallery image for every color.
   mixImage: string;
+  // Lifestyle photo shown in the "Our Story" section.
+  storyImage: string;
   bundles: BundleOption[];
   colors: ColorOption[];
 };

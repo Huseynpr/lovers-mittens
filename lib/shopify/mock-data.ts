@@ -6,6 +6,7 @@ export const MOCK_PRODUCT: BundleProduct = {
   title: "The Lovers Mittens — Hold Hands, Stay Warm",
   image: "/images/mittens-black-lifestyle.webp",
   mixImage: "/images/mittens-mix-flatlay.webp",
+  storyImage: "/images/our-story-market.webp",
   bundles: [
     { setCount: 1, name: "1 Set — Single Couple Set", price: 27.99, compareAtPrice: 44.99 },
     {

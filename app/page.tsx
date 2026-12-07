@@ -24,7 +24,7 @@ export default async function HomePage() {
         <StatsBar />
         <SetBreakdown />
         <TogetherConcept />
-        <BrandStory image={product.image} />
+        <BrandStory image={product.storyImage} />
         <SocialFeed />
         <div className="max-w-[1180px] mx-auto px-6">
           <FairyLights />
