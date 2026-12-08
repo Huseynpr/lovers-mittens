@@ -164,6 +164,15 @@ export function ProductExperience({ product }: { product: BundleProduct }) {
             ))}
           </AnimatePresence>
 
+          <div className="rounded-2xl border-2 border-evergreen bg-evergreen/8 px-4 py-3.5 mb-4 flex flex-col gap-1">
+            <p className="font-bold text-[14px] md:text-[14.5px] text-evergreen leading-snug">
+              🚚 FREE TRACKED US SHIPPING (4–9 Business Days)
+            </p>
+            <p className="font-semibold text-[12.5px] text-espresso/85 leading-snug">
+              🎄 Order today for guaranteed delivery before Christmas (Dec 25)
+            </p>
+          </div>
+
           <button
             type="button"
             onClick={handleAddToCart}
