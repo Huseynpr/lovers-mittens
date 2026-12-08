@@ -8,6 +8,7 @@ import { Icon } from "./Icon";
 import { ProductGallery } from "./ProductGallery";
 import { PaymentBadges } from "./PaymentBadges";
 import { SnowCap } from "./SnowCap";
+import { trackPixelEvent } from "./MetaPixel";
 import type { BundleProduct, ColorOption } from "@/lib/shopify/types";
 
 export function ProductExperience({ product }: { product: BundleProduct }) {
@@ -31,6 +32,15 @@ export function ProductExperience({ product }: { product: BundleProduct }) {
     const onScroll = () => setStickyVisible(window.scrollY > 650);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    trackPixelEvent("ViewContent", {
+      content_name: "Lovers Mittens",
+      content_type: "product",
+      currency: "USD",
+      value: 27.99,
+    });
   }, []);
 
   const summaryColors = useMemo(
@@ -58,6 +68,11 @@ export function ProductExperience({ product }: { product: BundleProduct }) {
     }
     const newLines = Array.from(quantities, ([variantId, data]) => ({ variantId, ...data }));
     addLines(newLines);
+    trackPixelEvent("AddToCart", {
+      content_name: "Lovers Mittens",
+      currency: "USD",
+      value: bundle.price,
+    });
   };
 
   return (

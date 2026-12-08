@@ -7,6 +7,7 @@ import { Icon } from "./Icon";
 import { PaymentBadges } from "./PaymentBadges";
 import { buildCartPermalink } from "@/lib/shopify/checkout";
 import { MOCK_PRODUCT } from "@/lib/shopify/mock-data";
+import { trackPixelEvent } from "./MetaPixel";
 
 export function CartDrawer() {
   const { lines, isOpen, closeCart, updateQuantity, removeLine, totalSets, pricing } = useCart();
@@ -15,6 +16,7 @@ export function CartDrawer() {
   const handleCheckout = () => {
     if (lines.length === 0) return;
     const items = lines.map((l) => ({ variantId: l.variantId, quantity: l.quantity }));
+    trackPixelEvent("InitiateCheckout", { currency: "USD", value: pricing.price });
     setRedirecting(true);
     window.location.href = buildCartPermalink(items);
   };
