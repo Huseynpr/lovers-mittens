@@ -32,11 +32,11 @@ export const MOCK_PRODUCT: BundleProduct = {
   // checkout via checkout.loversmittens.com.
   colors: [
     {
-      name: "Black",
-      hex: "#1A1A1A",
-      variantId: "46511540699205",
-      lifestyleImage: "/images/mittens-black-lifestyle.webp",
-      flatlayImage: "/images/mittens-black-flatlay.webp",
+      name: "Red",
+      hex: "#B0272B",
+      variantId: "46511540797509",
+      lifestyleImage: "/images/mittens-red-lifestyle.webp",
+      flatlayImage: "/images/mittens-red-flatlay.webp",
     },
     {
       name: "Brown",
@@ -53,11 +53,11 @@ export const MOCK_PRODUCT: BundleProduct = {
       flatlayImage: "/images/mittens-lightgray-flatlay.webp",
     },
     {
-      name: "Red",
-      hex: "#B0272B",
-      variantId: "46511540797509",
-      lifestyleImage: "/images/mittens-red-lifestyle.webp",
-      flatlayImage: "/images/mittens-red-flatlay.webp",
+      name: "Black",
+      hex: "#1A1A1A",
+      variantId: "46511540699205",
+      lifestyleImage: "/images/mittens-black-lifestyle.webp",
+      flatlayImage: "/images/mittens-black-flatlay.webp",
     },
     {
       name: "Yellow",
