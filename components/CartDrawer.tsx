@@ -48,6 +48,16 @@ export function CartDrawer() {
           </button>
         </div>
 
+        {lines.length > 0 ? (
+          <div
+            className="mx-5 mt-4 rounded-xl px-3.5 py-2.5 flex items-center gap-2 text-[12.5px] font-bold flex-shrink-0"
+            style={{ backgroundColor: "#dcfce7", border: "1px solid #16a34a", color: "#14532d" }}
+          >
+            <span>✅</span>
+            <span>Congrats! You unlocked FREE Tracked US Shipping</span>
+          </div>
+        ) : null}
+
         <div className="flex-1 overflow-y-auto px-5 py-4">
           {lines.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center gap-2 text-[#5c5650]">
